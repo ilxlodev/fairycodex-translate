@@ -42,6 +42,9 @@ console.log(resolveLocale('es-CA'), catalan['daily.title']);
 
 ## Verify changes
 
+See the [source guide](docs/source-guide.md) for the locale resolver,
+catalog validator, test cases, and lint rules by line range.
+
 With Node.js 22.13 or Node.js 24 and later, run the following in this repository.
 
 ```sh
