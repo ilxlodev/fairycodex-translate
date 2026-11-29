@@ -35,7 +35,7 @@ test('compareCatalogs reports message contract violations', () => {
   ]);
 });
 
-/** Guard the full checked-in catalog contract used by both applications. */
+/** Guard the full checked-in UI, API, and game attribute catalogs. */
 test('published catalogs have consistent keys and placeholders', async () => {
   assert.deepEqual(await validateCatalogs(), []);
 });

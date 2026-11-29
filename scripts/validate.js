@@ -6,13 +6,16 @@ import { FALLBACK_LOCALE, SUPPORTED_LOCALES } from '../src/locales.js';
 /** Valid catalog keys use stable ASCII identifiers, optionally separated by dots. */
 const KEY = /^[a-z][a-zA-Z0-9_]*(?:\.[a-z][a-zA-Z0-9_]*)*$/u;
 
+/** Attribute keys append a canonical English display label to a known game field. */
+const ATTRIBUTE_KEY = /^(?:arc|gender|guild|magic|mark|race|status)\.[\p{L}\p{N}][\p{L}\p{N}\p{Zs}'’/()._-]*$/u;
+
 /** Placeholders use case-sensitive names enclosed in a single pair of braces. */
 const PLACEHOLDER = /\{([a-zA-Z][a-zA-Z0-9]*)\}/gu;
 
 /**
  * Read and validate the shape of one catalog.
  * @param {string} locale Catalog locale.
- * @param {string} area Either UI or API.
+ * @param {'ui' | 'api' | 'attributes'} area Catalog area.
  * @returns {Promise<Map<string, string>>} Message keys and sorted placeholder names.
  */
 async function readCatalog(locale, area) {
@@ -33,10 +36,12 @@ async function readCatalog(locale, area) {
 
   // Keep only the stable placeholder signature needed for parity comparisons.
   const messages = new Map();
+  // Attribute keys preserve English spelling, punctuation, and whitespace.
+  const keyPattern = area === 'attributes' ? ATTRIBUTE_KEY : KEY;
 
   for (const [key, message] of entries) {
     // Reject invalid identifiers and content that would render as a blank message.
-    if (!KEY.test(key) || typeof message !== 'string' || message.trim().length === 0) {
+    if (!keyPattern.test(key) || typeof message !== 'string' || message.trim().length === 0) {
       throw new Error(`${path} contains an invalid or empty message for "${key}".`);
     }
 
@@ -96,8 +101,8 @@ export async function validateCatalogs() {
   // Keep violations from both applications and every supported locale.
   const violations = [];
 
-  for (const area of ['ui', 'api']) {
-    // Read the English contract once per application.
+  for (const area of ['ui', 'api', 'attributes']) {
+    // Read the English contract once per catalog area.
     const source = await readCatalog(FALLBACK_LOCALE, area);
 
     for (const locale of SUPPORTED_LOCALES) {
