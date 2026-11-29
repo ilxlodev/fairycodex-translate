@@ -1,7 +1,7 @@
 # Fairy Codex translations
 
 This repository is the source of truth for the text shown by the Fairy Codex
-client and API. It starts at version `0.1.0` and uses [Semantic Versioning](https://semver.org/).
+client and API. It uses [Semantic Versioning](https://semver.org/).
 
 ## Catalogs
 
@@ -17,6 +17,12 @@ catalogs contain flat objects with stable identifiers and UTF-8 text. The
 English catalogs define the keys and any named placeholders. Keep these
 names unchanged in other languages, even when words appear in a different
 order. For example, `{playerName}` always refers to the same runtime value.
+
+Version `0.2.0` adds `locales/<locale>/attributes.json` for Classic feedback.
+Keys pair a game field with its canonical English database value, such as
+`status.Alive` or `arc.Galuna Island`. The client displays the translated
+label. The backend uses the canonical values and numeric debut-arc order
+to compare guesses.
 
 Pass an individual locale tag to `resolveLocale` to obtain the closest
 published language. The function accepts `es-CA` as a compatibility alias

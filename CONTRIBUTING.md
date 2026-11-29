@@ -6,8 +6,9 @@ the problem. Base a focused pull request on the default branch, reference
 the issue when applicable, and list the checks you ran.
 
 Add or remove a message in all three locales in the same change. Preserve
-the English catalog's placeholders and keep JSON keys stable. Review new
-copy in the appropriate application and use English for source comments,
+the English catalog's placeholders and keep JSON keys stable. In
+`attributes.json`, keep both the field prefix and canonical English value
+in every locale key. Review new copy in the appropriate application and use English for source comments,
 documentation, and review descriptions. Document new functions with JSDoc.
 Run `npm run check` before committing.
 
