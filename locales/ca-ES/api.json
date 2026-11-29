@@ -14,5 +14,8 @@
   "challenge_finished": "Ja has completat aquest repte.",
   "duplicate_guess": "Ja has provat aquest personatge.",
   "conflict": "Aquest canvi entra en conflicte amb les dades existents.",
-  "classic_prompt": "Qui és el personatge misteriós d'avui?"
+  "classic_prompt": "Qui és el personatge misteriós d'avui?",
+  "image_prompt": "Qui apareix en aquest detall de la imatge?",
+  "missing_prompt": "Qui falta en aquest grup?",
+  "ladder_prompt": "Endevina el personatge a mesura que es revelen les pistes."
 }

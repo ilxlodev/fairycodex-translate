@@ -24,6 +24,12 @@ Keys pair a game field with its canonical English database value, such as
 label. The backend uses the canonical values and numeric debut-arc order
 to compare guesses.
 
+Version `0.3.0` adds the six mode names and instructions under `mode.*`.
+Use `mode.character` for the Classic entry on the mode menu and retain
+`daily.character` for the Character column. The API provides separate
+prompts for Image, Missing, and Hint Ladder. The UI also carries localized
+legend labels, release notes, and the fan-project attribution statement.
+
 Pass an individual locale tag to `resolveLocale` to obtain the closest
 published language. The function accepts `es-CA` as a compatibility alias
 for `ca-ES` and falls back to `en-US` for unsupported or invalid tags.

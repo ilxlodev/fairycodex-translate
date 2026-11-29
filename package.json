@@ -1,6 +1,6 @@
 {
   "name": "fairycodex-translate",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Shared English, Spanish, and Catalan translation catalogs for Fairy Codex.",
   "private": true,
   "type": "module",

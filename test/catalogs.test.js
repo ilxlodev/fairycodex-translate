@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { URL } from 'node:url';
 import { compareCatalogs, validateCatalogs } from '../scripts/validate.js';
-import { resolveLocale } from '../src/locales.js';
+import { SUPPORTED_LOCALES, resolveLocale } from '../src/locales.js';
 
 /** Cover canonical identifiers, common regional variants, and the compatibility alias. */
 test('resolveLocale selects the published language catalog', () => {
@@ -38,4 +40,41 @@ test('compareCatalogs reports message contract violations', () => {
 /** Guard the full checked-in UI, API, and game attribute catalogs. */
 test('published catalogs have consistent keys and placeholders', async () => {
   assert.deepEqual(await validateCatalogs(), []);
+});
+
+/**
+ * Read the same versioned UTF-8 catalog that consumers copy into their builds.
+ * @param {string} locale A supported locale tag.
+ * @param {'ui' | 'api'} area The catalog area.
+ * @returns {Promise<Record<string, string>>} Parsed message keys and labels.
+ */
+async function loadCatalog(locale, area) {
+  const file = new URL(`../locales/${locale}/${area}.json`, import.meta.url);
+  return JSON.parse(await readFile(file, 'utf8'));
+}
+
+/** Exercise the mode menu and separate Classic column label in every locale. */
+test('all localized catalogs expose the six mode titles and instructions', async () => {
+  const modes = ['character', 'technique', 'quote', 'image', 'missing', 'ladder'];
+
+  for (const locale of SUPPORTED_LOCALES) {
+    const ui = await loadCatalog(locale, 'ui');
+    for (const mode of modes) {
+      assert.ok(ui[`mode.${mode}`], `${locale} mode.${mode}`);
+      assert.ok(ui[`mode.${mode}Subtitle`], `${locale} mode.${mode}Subtitle`);
+    }
+
+    assert.notEqual(ui['mode.character'], ui['daily.character']);
+    assert.match(ui['footer.disclaimer'], /Kodansha/u);
+  }
+});
+
+/** Keep the three additional server prompts available independently of the interface. */
+test('each API catalog supplies the additional daily prompts', async () => {
+  for (const locale of SUPPORTED_LOCALES) {
+    const api = await loadCatalog(locale, 'api');
+    for (const mode of ['image', 'missing', 'ladder']) {
+      assert.ok(api[`${mode}_prompt`], `${locale} ${mode}_prompt`);
+    }
+  }
 });
