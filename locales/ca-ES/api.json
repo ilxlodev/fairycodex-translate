@@ -1,0 +1,18 @@
+{
+  "internal": "S'ha produït un error inesperat.",
+  "not_found": "No s'ha trobat el recurs sol·licitat.",
+  "invalid_request": "Revisa les dades que has introduït i torna-ho a provar.",
+  "authentication_required": "Inicia la sessió per continuar.",
+  "forbidden": "No tens permís per fer aquesta acció.",
+  "rate_limited": "Has fet massa sol·licituds. Espera un moment abans de tornar-ho a provar.",
+  "oauth_unavailable": "L'inici de sessió amb Discord no està disponible temporalment.",
+  "oauth_failed": "No s'ha pogut iniciar la sessió amb Discord.",
+  "invalid_oauth_state": "Aquesta sol·licitud d'inici de sessió ha caducat o ja no és vàlida. Torna a començar.",
+  "invalid_oauth_exchange": "Aquest codi d'inici de sessió ha caducat o ja no és vàlid. Torna a començar.",
+  "expired_challenge": "Aquest repte ha caducat. Obre el repte d'avui per continuar jugant.",
+  "challenge_unavailable": "Aquest repte no està disponible temporalment.",
+  "challenge_finished": "Ja has completat aquest repte.",
+  "duplicate_guess": "Ja has provat aquest personatge.",
+  "conflict": "Aquest canvi entra en conflicte amb les dades existents.",
+  "classic_prompt": "Qui és el personatge misteriós d'avui?"
+}

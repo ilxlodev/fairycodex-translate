@@ -1,0 +1,18 @@
+{
+  "internal": "An unexpected error occurred.",
+  "not_found": "The requested resource was not found.",
+  "invalid_request": "Check the information you entered and try again.",
+  "authentication_required": "Sign in to continue.",
+  "forbidden": "You do not have permission to perform this action.",
+  "rate_limited": "Too many requests. Please wait before trying again.",
+  "oauth_unavailable": "Discord sign-in is temporarily unavailable.",
+  "oauth_failed": "Discord sign-in could not be completed.",
+  "invalid_oauth_state": "This sign-in request has expired or is no longer valid. Start again.",
+  "invalid_oauth_exchange": "This sign-in code has expired or is no longer valid. Start again.",
+  "expired_challenge": "This challenge has expired. Open today's challenge to keep playing.",
+  "challenge_unavailable": "This challenge is temporarily unavailable.",
+  "challenge_finished": "You have already completed this challenge.",
+  "duplicate_guess": "You have already guessed this character.",
+  "conflict": "This change conflicts with existing data.",
+  "classic_prompt": "Who is today's mystery character?"
+}

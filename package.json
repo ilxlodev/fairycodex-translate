@@ -1,0 +1,28 @@
+{
+  "name": "fairycodex-translate",
+  "version": "0.1.0",
+  "description": "Shared English, Spanish, and Catalan translation catalogs for Fairy Codex.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  },
+  "exports": {
+    ".": "./src/locales.js",
+    "./locales/*": "./locales/*"
+  },
+  "files": [
+    "locales",
+    "src/locales.js"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test",
+    "validate": "node scripts/validate.js",
+    "check": "npm run lint && npm run validate && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0"
+  }
+}

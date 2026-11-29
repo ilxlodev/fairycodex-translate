@@ -1,0 +1,18 @@
+{
+  "internal": "Se ha producido un error inesperado.",
+  "not_found": "No se ha encontrado el recurso solicitado.",
+  "invalid_request": "Revisa los datos que has introducido e inténtalo de nuevo.",
+  "authentication_required": "Inicia sesión para continuar.",
+  "forbidden": "No tienes permiso para realizar esta acción.",
+  "rate_limited": "Has hecho demasiadas solicitudes. Espera un momento antes de volver a intentarlo.",
+  "oauth_unavailable": "El inicio de sesión con Discord no está disponible temporalmente.",
+  "oauth_failed": "No se ha podido iniciar sesión con Discord.",
+  "invalid_oauth_state": "Esta solicitud de inicio de sesión ha caducado o ya no es válida. Empieza de nuevo.",
+  "invalid_oauth_exchange": "Este código de inicio de sesión ha caducado o ya no es válido. Empieza de nuevo.",
+  "expired_challenge": "Este reto ha caducado. Abre el reto de hoy para seguir jugando.",
+  "challenge_unavailable": "Este reto no está disponible temporalmente.",
+  "challenge_finished": "Ya has completado este reto.",
+  "duplicate_guess": "Ya has probado con este personaje.",
+  "conflict": "Este cambio entra en conflicto con los datos existentes.",
+  "classic_prompt": "¿Quién es el personaje misterioso de hoy?"
+}
