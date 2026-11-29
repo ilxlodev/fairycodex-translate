@@ -14,5 +14,8 @@
   "challenge_finished": "Ya has completado este reto.",
   "duplicate_guess": "Ya has probado con este personaje.",
   "conflict": "Este cambio entra en conflicto con los datos existentes.",
-  "classic_prompt": "¿Quién es el personaje misterioso de hoy?"
+  "classic_prompt": "¿Quién es el personaje misterioso de hoy?",
+  "image_prompt": "¿Quién aparece en este detalle de la imagen?",
+  "missing_prompt": "¿Quién falta en este grupo?",
+  "ladder_prompt": "Adivina el personaje a medida que se revelan pistas."
 }

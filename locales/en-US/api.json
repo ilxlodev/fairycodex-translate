@@ -14,5 +14,8 @@
   "challenge_finished": "You have already completed this challenge.",
   "duplicate_guess": "You have already guessed this character.",
   "conflict": "This change conflicts with existing data.",
-  "classic_prompt": "Who is today's mystery character?"
+  "classic_prompt": "Who is today's mystery character?",
+  "image_prompt": "Who is shown in this image detail?",
+  "missing_prompt": "Who is missing from this group?",
+  "ladder_prompt": "Guess the character as clues are revealed."
 }

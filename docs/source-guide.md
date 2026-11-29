@@ -41,13 +41,17 @@ delimiters, and blank lines alongside the operations they describe.
 
 | Lines | Purpose |
 | --- | --- |
-| 1–5 | Import Node's strict assertions and test runner along with the validator and resolver under test. |
-| 6–14 | Define successful locale cases covering case normalization, whitespace in the legacy alias, regional variants, and a language-only tag. |
-| 15–18 | Assert that each input resolves to the published locale specified in its test case. |
-| 19–25 | Verify that missing, non-string, unsupported, and malformed values switch to English. |
-| 26–30 | Build small comparison maps with a changed placeholder, a missing English key, and an unexpected translation key. |
-| 31–37 | Assert the exact diagnostic for each of the three violations. |
-| 38–41 | Validate the actual published UI, API, and attribute catalogs and require an empty diagnostic list. |
+| 1–7 | Import strict assertions, the test runner, file and URL helpers, and the validator and resolver under test. |
+| 8–16 | Define successful locale cases covering case normalization, whitespace in the legacy alias, regional variants, and a language-only tag. |
+| 17–20 | Assert that each input resolves to the published locale specified in its test case. |
+| 21–27 | Verify that missing, non-string, unsupported, and malformed values switch to English. |
+| 28–32 | Build comparison maps with a changed placeholder, a missing English key, and an unexpected translated key. |
+| 33–39 | Assert the exact diagnostic for each of the three violations. |
+| 40–44 | Validate the actual published UI, API, and attribute catalogs and require an empty diagnostic list. |
+| 45–55 | Resolve a published catalog relative to the test module and decode its UTF-8 JSON. |
+| 56–65 | Require a localized title and description for every menu mode in every supported locale. |
+| 66–71 | Check that the Classic title remains distinct from its Character column and that the fan disclaimer names Kodansha. |
+| 72–80 | Require each of the additional server prompt keys in every API catalog. |
 
 ## `eslint.config.js`
 
