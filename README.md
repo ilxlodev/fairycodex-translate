@@ -30,6 +30,12 @@ Use `mode.character` for the Classic entry on the mode menu and retain
 prompts for Image, Missing, and Hint Ladder. The UI also carries localized
 legend labels, release notes, and the fan-project attribution statement.
 
+Version `0.4.0` adds character editor labels for linked content, audio
+uploads and playback, and field-level manga overrides. The daily board uses
+separate Anime and Manga labels for the two progress variants. Add new
+editor labels and API messages to all three locale catalogs before syncing
+either consumer.
+
 Pass an individual locale tag to `resolveLocale` to obtain the closest
 published language. The function accepts `es-CA` as a compatibility alias
 for `ca-ES` and falls back to `en-US` for unsupported or invalid tags.
