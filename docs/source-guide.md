@@ -52,6 +52,8 @@ delimiters, and blank lines alongside the operations they describe.
 | 56–65 | Require a localized title and description for every menu mode in every supported locale. |
 | 66–71 | Check that the Classic title remains distinct from its Character column and that the fan disclaimer names Kodansha. |
 | 72–80 | Require each of the additional server prompt keys in every API catalog. |
+| 81–97 | List the editor, audio, and release-note labels used by the character and gameplay variant changes. |
+| 98–108 | Verify those labels in all three catalogs. Check the audio formats and upload limit and distinguish the Anime and Manga selectors. |
 
 ## `eslint.config.js`
 

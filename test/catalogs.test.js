@@ -78,3 +78,31 @@ test('each API catalog supplies the additional daily prompts', async () => {
     }
   }
 });
+
+/** Require the identifiers shared by the character editor, daily board, and release notes. */
+test('every locale describes the character editor and the two gameplay variants', async () => {
+  const keys = [
+    'admin.characterProfile',
+    'admin.baseValue',
+    'admin.fieldMangaOnly',
+    'admin.useMangaOverride',
+    'admin.mangaValue',
+    'admin.audioFile',
+    'admin.audioInvalid',
+    'admin.playAudio',
+    'admin.pauseAudio',
+    'releaseNotes.editor',
+    'releaseNotes.variants',
+  ];
+
+  for (const locale of SUPPORTED_LOCALES) {
+    const ui = await loadCatalog(locale, 'ui');
+    for (const key of keys) {
+      assert.ok(ui[key], `${locale} ${key}`);
+    }
+
+    assert.match(ui['admin.audioFormats'], /WAV \(PCM\).*MP3.*4 MiB/u);
+    assert.ok(ui['daily.animeVariant'] && ui['daily.mangaVariant']);
+    assert.notEqual(ui['daily.animeVariant'], ui['daily.mangaVariant']);
+  }
+});
