@@ -54,6 +54,10 @@ delimiters, and blank lines alongside the operations they describe.
 | 72–80 | Require each of the additional server prompt keys in every API catalog. |
 | 81–97 | List the editor, audio, and release-note labels used by the character and gameplay variant changes. |
 | 98–108 | Verify those labels in all three catalogs. Check the audio formats and upload limit and distinguish the Anime and Manga selectors. |
+| 109–121 | Read each localized help catalog and require a mode introduction, a multiline procedure, and an example for all six games. |
+| 122–128 | Check that the introductions differ by mode and verify the numerical order of the three Classic clue thresholds. |
+| 129–135 | Verify the victory, navigation, settings, and credits labels in all supported locales. |
+| 136–142 | Require the named attempt placeholder and the three mode, date, and attempt fields used in the share message. |
 
 ## `eslint.config.js`
 

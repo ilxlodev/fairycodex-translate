@@ -106,3 +106,37 @@ test('every locale describes the character editor and the two gameplay variants'
     assert.notEqual(ui['daily.animeVariant'], ui['daily.mangaVariant']);
   }
 });
+
+/** Match all six help keys to distinct mode instructions in every language. */
+test('daily game help covers every mode and preserves Classic clue thresholds', async () => {
+  const modes = ['character', 'technique', 'quote', 'image', 'missing', 'ladder'];
+
+  for (const locale of SUPPORTED_LOCALES) {
+    const ui = await loadCatalog(locale, 'ui');
+    const introductions = new Set();
+    for (const mode of modes) {
+      introductions.add(ui[`help.${mode}.intro`]);
+      assert.match(ui[`help.${mode}.steps`], /\S\n\S/u, `${locale} ${mode} help steps`);
+      assert.ok(ui[`help.${mode}.example`], `${locale} ${mode} help example`);
+    }
+
+    assert.ok(!introductions.has(undefined));
+    assert.equal(introductions.size, modes.length);
+    assert.match(ui['help.character.steps'], /\b6\b[^\n]*\b12\b[^\n]*\b20\b/u);
+  }
+});
+
+/** Check the victory labels and the data needed by the share text. */
+test('daily victory and sharing templates retain their required labels and fields', async () => {
+  for (const locale of SUPPORTED_LOCALES) {
+    const ui = await loadCatalog(locale, 'ui');
+    assert.ok(ui['daily.victoryTitle'] && ui['daily.victoryGuessed']);
+    assert.ok(ui['daily.yesterday'] && ui['daily.nextMode'] && ui['nav.statistics']);
+    assert.ok(ui['account.effects'] && ui['info.creditsBody'] && ui['info.contactBody']);
+    assert.deepEqual(ui['daily.solvedIn'].match(/\{[a-z]+\}/gu), ['{attempts}']);
+    assert.deepEqual(
+      ui['daily.shareText'].match(/\{[a-z]+\}/gu).sort(),
+      ['{attempts}', '{date}', '{mode}'],
+    );
+  }
+});
