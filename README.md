@@ -36,6 +36,13 @@ separate Anime and Manga labels for the two progress variants. Add new
 editor labels and API messages to all three locale catalogs before syncing
 either consumer.
 
+Version `0.5.0` adds a help panel for each game, the credits and contact
+copy, and the daily victory and sharing labels. The help catalog stores
+each list of steps as a multiline string so the application can render
+one item per line. Keep the Classic clue thresholds aligned with the API
+and preserve the named attempt, mode, and date placeholders shared by
+the victory and share templates.
+
 Pass an individual locale tag to `resolveLocale` to obtain the closest
 published language. The function accepts `es-CA` as a compatibility alias
 for `ca-ES` and falls back to `en-US` for unsupported or invalid tags.
